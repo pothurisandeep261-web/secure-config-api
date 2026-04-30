@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns="http://www.mulesoft.org/schema/mule/core" xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd">
+	<flow name="secure-implFlow" doc:id="6c8344bf-da33-4ffe-8fc9-0c9bf01c2b6e" >
+		<logger level="INFO" doc:name="Logger" doc:id="0f35ef3e-bef4-430e-b5b8-2240e2468b39" />
+	</flow>
+</mule>

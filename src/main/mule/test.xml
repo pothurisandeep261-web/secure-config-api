@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:secure-properties="http://www.mulesoft.org/schema/mule/secure-properties"
+      xmlns:http="http://www.mulesoft.org/schema/mule/http"
+      xmlns="http://www.mulesoft.org/schema/mule/core"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="
+        http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+        http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd
+        http://www.mulesoft.org/schema/mule/secure-properties http://www.mulesoft.org/schema/mule/secure-properties/current/mule-secure-properties.xsd">
+
+    <!-- ========================= -->
+    <!-- Secure Properties Config  -->
+    <!-- ========================= -->
+    <secure-properties:config name="Secure_Properties_Config"
+                              doc:name="Secure Properties Config">
+
+        <secure-properties:encrypt
+                key="R2Vpc2luZ2VyRGFudmlsbGVQQTE3ODIy"
+                algorithm="AES/CBC/PKCS5Padding"/>
+
+        <secure-properties:files>
+            <secure-properties:file value="config.yaml"/>
+        </secure-properties:files>
+
+    </secure-properties:config>
+
+    <!-- ========================= -->
+    <!-- HTTP Listener             -->
+    <!-- ========================= -->
+    <http:listener-config name="HTTP_Listener_config">
+        <http:listener-connection host="0.0.0.0" port="8081"/>
+    </http:listener-config>
+
+    <!-- ========================= -->
+    <!-- Main Flow                 -->
+    <!-- ========================= -->
+    <flow name="secure-properties-demoFlow">
+
+        <http:listener config-ref="HTTP_Listener_config" path="/test"/>
+
+        <!-- Read secure properties -->
+        <set-variable name="username"
+                      value="${secure::db.username}"/>
+
+        <set-variable name="password"
+                      value="${secure::db.password}"/>
+
+        <!-- Build response -->
+        <set-payload value="#[
+            {
+                username: vars.username,
+                password: vars.password,
+                message: 'Secure properties loaded successfully'
+            }
+        ]"/>
+
+    </flow>
+
+</mule>

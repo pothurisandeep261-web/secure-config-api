@@ -1,0 +1,9 @@
+%dw 2.0
+
+type auto_6c8344bf_da33_4ffe_8fc9_0c9bf01c2b6e_Output_Payload = {
+  password: String, 
+  method: String, 
+  envKey: String, 
+  _?: Any
+}
+
